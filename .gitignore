@@ -1,0 +1,26 @@
+# 编译产物
+target/
+*.war
+*.class
+
+# IDE 配置
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# 本地环境与敏感配置（不得入库，避免泄漏密钥与本机绝对路径）
+src/main/resources/*.properties
+src/main/resources/*.yml
+config/local/
+*.local.*
+
+# 日志
+*.log
+logs/
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
