@@ -58,6 +58,10 @@ CREATE TABLE score (
     CONSTRAINT chk_score_range CHECK (score >= 0 AND score <= 100)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT ='成绩表';
 
+-- 学生账号与档案一对一关联（student 表已建立后补外键；教师账号 student_id 为空）
+ALTER TABLE sys_user
+    ADD CONSTRAINT fk_user_student FOREIGN KEY (student_id) REFERENCES student (id) ON DELETE SET NULL;
+
 -- =====================================================================
 -- 初始化样例数据
 -- =====================================================================

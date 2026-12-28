@@ -36,7 +36,7 @@
     │   ├── dao/              数据访问接口 + JDBC 实现
     │   ├── pojo/             实体类
     │   ├── filter/           登录校验、角色权限拦截器
-    │   └── util/             DBUtil、密码加密、分页等工具
+    │   └── util/             DBUtil、配置加载、密码加密等工具
     └── webapp/
         ├── WEB-INF/web.xml   应用配置与 Servlet 映射
         ├── jsp/              视图页面
