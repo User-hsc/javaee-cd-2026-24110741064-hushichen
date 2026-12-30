@@ -50,9 +50,9 @@ CREATE TABLE score (
     teacher_id  BIGINT      NULL COMMENT '录入教师 ID',
     create_time DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '录入时间',
     update_time DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
-    UNIQUE KEY uk_student_subject (student_id, subject),
-    KEY idx_subject (subject),
-    KEY idx_student (student_id),
+    UNIQUE KEY uk_student_subject (student_id, subject),  -- R2 同一学生同一科目唯一
+    KEY idx_subject (subject),   -- 按科目统计与筛选
+    KEY idx_student (student_id), -- 按学生查成绩、个人统计、删除前引用计数
     CONSTRAINT fk_score_student FOREIGN KEY (student_id) REFERENCES student (id) ON DELETE RESTRICT,
     CONSTRAINT fk_score_teacher FOREIGN KEY (teacher_id) REFERENCES sys_user (id) ON DELETE SET NULL,
     CONSTRAINT chk_score_range CHECK (score >= 0 AND score <= 100)

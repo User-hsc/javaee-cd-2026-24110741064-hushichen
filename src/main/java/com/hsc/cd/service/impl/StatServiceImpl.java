@@ -10,7 +10,6 @@ import com.hsc.cd.service.StatService;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -85,15 +84,21 @@ public class StatServiceImpl implements StatService {
         return result;
     }
 
-    /** 按个人平均分降序返回位次（从 1 开始）。 */
+    /**
+     * 标准并列排名：排名 = 平均分严格高于本人的人数 + 1；同分同名次，其后名次跳号。
+     * 本人无成绩（不在平均分映射中）时返回 0。
+     */
     private int rankOf(Map<Long, Double> avgMap, Long studentId) {
-        List<Map.Entry<Long, Double>> entries = new ArrayList<>(avgMap.entrySet());
-        entries.sort(Comparator.comparingDouble(Map.Entry<Long, Double>::getValue).reversed());
-        for (int i = 0; i < entries.size(); i++) {
-            if (entries.get(i).getKey().equals(studentId)) {
-                return i + 1;
+        Double myAvg = avgMap.get(studentId);
+        if (myAvg == null) {
+            return 0;
+        }
+        int higher = 0;
+        for (Double avg : avgMap.values()) {
+            if (avg > myAvg) {
+                higher++;
             }
         }
-        return 0;
+        return higher + 1;
     }
 }
